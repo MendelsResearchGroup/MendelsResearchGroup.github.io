@@ -33,8 +33,13 @@ Use `Preprint` for a preprint. An optional `code:` URL adds a repository link.
 The list is sorted by year, then by optional `published: YYYY-MM-DD` dates.
 For undated papers in the same year, order follows the file.
 
-To create a dedicated page with an original abstract and a figure, add this inside
-the same paper block. Upload the figure to `public/assets/papers/` first:
+Every publication gets its own URL at `/publications/<id>/`. Keep the ID stable.
+For a journal article, include `doi`, `issn`, `volume`, `issue`, and either `first_page`
+and `last_page` or `article_number`. Use the journal's bibliographic record.
+Keep a preprint marked as `Preprint` even if it has its own DOI.
+
+Add an overview inside the same paper block. Figures are optional. Upload any
+figure to `public/assets/papers/` before adding its metadata:
 
 ```yaml
     published: 2027-01-15
@@ -56,9 +61,14 @@ the same paper block. Upload the figure to `public/assets/papers/` first:
         license_url: https://creativecommons.org/licenses/by/4.0/
 ```
 
-Use the figure's actual dimensions and licence. The paper page, overview links,
-sitemap entry, and site search entry are generated automatically. Omit `overview:`
-to keep a paper as a bibliography entry. An optional `preprint:` URL adds a separate
+Use the figure's actual dimensions and licence. The page, sitemap and search entries are generated automatically. For an original
+summary, set `abstract_version: Lab summary` and link the source abstract with
+`abstract_source`. Summaries are identified separately from author abstracts.
+Use `finding` for a short result on the research direction page. List related
+IDs in `related_papers` once per pair to create reciprocal links. Add datasets
+as a list of `name` and `url` fields under `datasets`. A paper's `code` URL links
+it to the matching software project. Use `method_papers` on a project for
+related methods that are separate from the code used for a study. An optional `preprint:` URL adds a separate
 preprint link when the main `url:` points to the published article.
 
 ### Add or update a person
@@ -73,6 +83,8 @@ Duplicate a block under `people:`:
     bio: >-
       A short biography and research interests.
 ```
+
+Add exact byline variants under `aliases` (for example `[Alexander Zhilkin]`) and a verified `orcid` URL. Author links use exact names and aliases.
 
 Upload a new portrait into `public/assets/people/` first. Optional `email:` and `website:`
 fields add contact links. An optional `orcid:` URL connects a verified researcher
@@ -120,10 +132,11 @@ accessibility tree because it conveys no additional information.
 
 The same YAML file contains the lab information, homepage copy, research directions,
 software links, and open positions. Related reading uses publication IDs. When
-removing a publication, remove its ID from any research area's `publication_ids` too.
+removing a publication, also remove its ID from all relationship lists.
 
 Each entry in `research.areas` supplies both its homepage card and its full
-Research section. Edit `summary` for the short card, then `question`, `description`,
+Research section and a page at `/research/<id>/`. Set `focus` for the page heading,
+`perspective` for scientific context and `related_ids` for additional reading. Edit `summary` for the short card, then `question`, `description`,
 and `example` for the detailed explanation. `methods` is a list of short labels.
 `person_ids` links existing people, and `publication_ids` links existing papers.
 Code links appear automatically when a related paper has a `code:` URL. Remove a
@@ -343,8 +356,8 @@ homepage and research directions were rewritten at the lab's request around the
 recent GNN, peptide free-energy/kinetics, diffusion, and disordered-network papers;
 each research direction links to its supporting studies. The lab supplied the original logo;
 the active transparent master was prepared with the image-editing tool, and CSS adapts
-its colors for dark mode. Original reference files are retained. Paper overview pages use
-original abstracts and figures with source attribution and licence links. The source
+its colors for dark mode. Original reference files are retained. Five overview pages use sourced abstracts and figures with attribution and licence links.
+Nine older studies have original summaries linked to the source abstracts. The source
 version is identified explicitly: the GNN paper links to its JCTC publication but
 reproduces the openly licensed arXiv abstract and figure. Software descriptions
 and navigation labels are added to help visitors find the group's public resources.

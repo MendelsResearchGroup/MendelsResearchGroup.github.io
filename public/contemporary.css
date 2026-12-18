@@ -165,7 +165,7 @@ html[data-design='contemporary'][data-theme='dark'] .ct-network { opacity:.11; }
 .ct-document .authors { font-size:0.9375rem; }
 .ct-page figcaption,.ct-page .label,.ct-page .paper-authors,.ct-page .publication-date,.ct-page .abstract-source,.ct-page .figure-credit,.ct-page .breadcrumb { font-size:0.875rem; }
 .ct-page summary:focus-visible { outline:3px solid var(--focus); outline-offset:4px; }
-.ct-document .wrap { width:100%; }
+.ct-page .ct-document .wrap { width:100%; }
 .ct-document .page-intro { padding-block:30px 24px; }
 .ct-document .eyebrow { text-transform:none; letter-spacing:0; color:var(--muted); font-size:0.875rem; margin-bottom:10px; }
 .ct-document .page-intro>.eyebrow { display:none; }
@@ -262,3 +262,22 @@ html[data-design='contemporary'][data-theme='dark'] .ct-network { opacity:.11; }
   .ct-document .site-search-input { flex-wrap:wrap; }
   .ct-page .button { min-height:44px; }
 }
+
+.ct-document .paper-page-intro,.ct-document .paper-overview { max-width:900px; }
+.ct-document .paper-page-intro { padding-block:18px; }
+.ct-document .paper-authors { margin-top:12px; font-size:1rem; }
+.ct-document .paper-overview { padding-top:20px; }
+.ct-document .paper-abstract { border:0; padding-top:0; margin:0; max-width:80ch; }
+.ct-document .abstract-source { margin:6px 0 16px; font-size:.9rem; }
+.ct-document .abstract-text { margin-top:0; }
+.ct-document .paper-figure { margin-left:0; }
+.ct-document .paper-figure figcaption, .ct-document .figure-credit { font-size:.875rem; }
+.ct-page .topic-aside h2,.ct-page .study-footer h2,.ct-page .profile-topics h2 { font-size:1.125rem; }
+.ct-page .topic-studies h3 { font-size:1.125rem; }
+.ct-page .topic-studies h3 a { text-decoration:none; }
+.ct-page .topic-studies h3 a:hover { text-decoration:underline; }
+.ct-page .topic-studies .study-byline { font-size:.9rem; margin-top:8px; }
+.ct-page .topic-aside { font-size:.9375rem; }
+.ct-page .topic-header h1 { font-size:clamp(1.625rem,3vw,2.125rem); }
+.ct-page .paper-venue { margin-bottom:8px; }
+.ct-page .ct-document:has(.paper-page-intro) .breadcrumb { max-width:900px; }

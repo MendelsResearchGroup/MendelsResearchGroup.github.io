@@ -373,3 +373,36 @@ input::placeholder { color: #657485; }
 .alumni-links a { display:inline-flex; align-items:center; min-height:32px; font-size:.875rem; }
 .profile.profile-alumni { grid-template-columns:1fr; }
 .profile.profile-alumni>div { display:block; }
+
+/* Research directions and publication resources across all themes. */
+.topic-header { padding-block:22px 26px; border-bottom:1px solid var(--line); }
+.topic-header p { margin-top:12px; font-size:1.125rem; color:var(--muted); }
+.topic-layout { display:grid; grid-template-columns:minmax(0, 2.6fr) minmax(0, 1fr); gap:clamp(30px,6vw,85px); padding-top:28px; }
+.topic-copy > p { line-height:1.75; max-width:76ch; }
+.topic-copy > p+p { margin-top:16px; }
+.topic-aside { align-self:start; border-left:1px solid var(--line); padding-left:26px; }
+.topic-aside section+section { margin-top:24px; }
+.topic-aside h2,.study-footer h2,.profile-topics h2 { font-size:1.125rem; margin-bottom:10px; }
+.resource-links,.topic-aside ul,.topic-studies ul { list-style:none; margin:0; padding:0; }
+.resource-links li+li,.topic-aside li+li { margin-top:8px; }
+.resource-links a,.project-papers a,.topic-aside li,.paper-links a { overflow-wrap:anywhere; }
+.topic-studies h2 { margin:32px 0 14px; }
+.topic-studies li { display:grid; grid-template-columns:5rem 1fr; padding:18px 0; border-top:1px solid var(--line); }
+.topic-studies h3 { margin:0; font-size:1.125rem; }
+.topic-studies p { margin-top:8px; }
+.study-year,.study-byline,.paper-venue,.directory-link,.project-papers { font-size:.9rem; color:var(--muted); }
+.study-year { font-variant-numeric:tabular-nums; }
+.project-papers { display:grid; gap:8px; margin-top:10px; }
+.study-footer { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:24px 36px; padding-top:24px; border-top:1px solid var(--line); }
+.study-footer section:only-child,.study-footer section:nth-child(3) { grid-column:1/-1; }
+.study-footer,.profile-topics { margin-top:26px; }
+.profile-topics ul { display:flex; gap:10px 24px; flex-wrap:wrap; align-items:baseline; }
+.profile-topics li+li { margin:0; }
+.directory-link { display:inline-block; margin-top:12px; }
+.paper-abstract + .paper-figure { margin-top:28px; }
+.paper-venue { margin-bottom:10px; }
+@media (max-width:760px) {
+  .topic-layout { grid-template-columns:1fr; }
+  .topic-aside { border:0; border-top:1px solid var(--line); padding:22px 0 0; }
+  .topic-studies li { grid-template-columns:1fr; gap:6px; }
+}

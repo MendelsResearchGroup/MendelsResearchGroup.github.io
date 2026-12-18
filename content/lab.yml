@@ -115,8 +115,15 @@ research:
         Our 2026 study tests these methods on two-dimensional disordered elastic networks under
         compression, including networks with responses outside the training distribution.
       methods: [Graph neural networks, Differentiable simulation, Generalization]
-      person_ids: [sergey-shteingoltz, salman-salman]
+      person_ids: [dan-mendels, sergey-shteingoltz, salman-salman]
       publication_ids: [gnn-2026]
+      related_ids: [networks-2025]
+      focus: Graph neural networks for molecular dynamics
+      perspective: >-
+        Small prediction errors can accumulate when a model feeds its own output into the next
+        time step. Compression gives us a way to test how those errors affect a simulation.
+        We can compare the predicted positions of individual nodes with the pressure and
+        dimensions of the whole network.
     - id: free-energy-landscapes
       number: "02"
       title: Engineering free-energy landscapes and kinetics
@@ -133,11 +140,19 @@ research:
         Peptide studies focus on chignolin and CLN025. Diffusion-based inverse design is
         demonstrated on Gaussian distributions and a four-particle Lennard–Jones toy peptide.
       methods: [Molecular dynamics, Collective variables, Diffusion models]
-      person_ids: [muralika-medaparambath, alex-zhilkin, eli-zick]
+      person_ids: [dan-mendels, muralika-medaparambath, alex-zhilkin, eli-zick]
       publication_ids:
         - peptide-surface-2026
         - peptide-kinetics-2026
         - diffusion-2026
+      related_ids: [rare-events-2022, solubility-2022, solubility-2021, pathways-2019, folding-2018, metadynamics-2018, fluctuations-2018, phases-2018]
+      focus: Peptide stability, folding kinetics and enhanced sampling
+      perspective: >-
+        Two mutations can favor the folded state by the same amount and still produce different
+        unfolding times. The first question concerns the relative depths of free-energy minima.
+        The second also depends on the barriers between them. We use short simulations to look
+        for structural changes that distinguish these effects, and study the inverse problem of
+        choosing interactions that produce a desired distribution of structures.
     - id: disordered-materials
       number: "03"
       title: Designing disordered materials
@@ -154,14 +169,22 @@ research:
         The 2025 study examines uniaxial compression of two-dimensional networks and tests
         predictions across changes in temperature, strain, and Poisson's ratio.
       methods: [Disordered elastic networks, Structure–property relationships, Machine learning]
-      person_ids: [salman-salman, sergey-shteingoltz]
+      person_ids: [dan-mendels, salman-salman, sergey-shteingoltz]
       publication_ids: [networks-2025, gnn-2026]
+      related_ids: [networks-2023]
+      focus: Mechanical response of disordered elastic networks
+      perspective: >-
+        When a network is compressed vertically, does it widen or narrow? Poisson’s ratio
+        measures that transverse response. Predicting it from the motion of individual nodes
+        tests whether a model captures the collective behavior of the material. A complementary
+        design question asks which bonds to change to control where a deformation travels.
 
 # PEOPLE: put portraits in public/assets/people/. Website and email are optional.
 # Set status: alumni to move someone to the photo-free Alumni section.
 # Alumni keep their profile and publication links; an image is not required.
 people:
   - id: dan-mendels
+    aliases: [Dan Mendels, D Mendels]
     name: Dr. Dan Mendels
     role: Principal Investigator
     image: /assets/people/dan-mendels.jpg
@@ -177,6 +200,7 @@ people:
       Israel.
     orcid: https://orcid.org/0000-0002-2408-3133
   - id: sergey-shteingoltz
+    aliases: [Sergey A. Shteingolts, Sergey Shteingolts]
     name: Sergey Shteingoltz
     role: PhD Student
     image: /assets/people/sergey-shteingoltz.jpg
@@ -186,6 +210,8 @@ people:
       Butlerov's Chemistry Institute (2014-2019).
     orcid: https://orcid.org/0000-0001-6265-5684
   - id: salman-salman
+    aliases: [Salman N. Salman]
+    orcid: https://orcid.org/0009-0001-9503-1808
     name: Salman Salman
     status: alumni
     role: Former PhD student
@@ -197,6 +223,7 @@ people:
       machine learning with physics and chemistry, scientific computing, and algorithmic information
       theory.
   - id: muralika-medaparambath
+    orcid: https://orcid.org/0009-0000-7014-696X
     name: Muralika Medaparambath
     status: alumni
     role: Former MSc student
@@ -204,6 +231,8 @@ people:
       Muralika was an MSc student in Applied Mathematics at the Technion, with research
       interests in computational and statistical approaches to protein folding and dynamics.
   - id: alex-zhilkin
+    aliases: [Alexander Zhilkin]
+    orcid: https://orcid.org/0009-0002-7205-1387
     name: Alex Zhilkin
     role: PhD Student
     image: /assets/people/alex-zhilkin.jpg
@@ -245,6 +274,8 @@ people:
 
 # PUBLICATIONS: newest first; year must be a number. Keep id unique.
 # Required: id, title, authors, year, venue, type, url.
+# Journal citations and author names verified against Crossref. Use DataCite for arXiv DOIs.
+# related_papers links both ways. Each pair only needs to be listed once.
 # Optional: code (a repository URL). type is "Article" or "Preprint".
 # Example:
 #   - id: short-name-2027
@@ -256,6 +287,9 @@ people:
 #     url: https://doi.org/your-doi
 publications:
   - id: diffusion-2026
+    doi: 10.48550/arXiv.2607.06421
+    related_papers: [peptide-surface-2026, rare-events-2022]
+    finding: A conditional diffusion model helps select interaction parameters for a target distribution of conformations in a four-particle model.
     title: Gradient-Based Inverse Design of Free-Energy Landscapes with Diffusion Models
     authors: Eli Zick, Dan Mendels
     year: 2026
@@ -304,6 +338,7 @@ publications:
           back to the condition through the entire sampler path."
     published: 2026-07-07
   - id: gnn-2026
+    related_papers: [networks-2025, networks-2023]
     title: Enabling Structure-Only Initialization and Out-of-Distribution Generalization in GNN-Based
       Molecular Dynamics Simulators
     authors: Sergey A. Shteingolts, Salman N. Salman, Dan Mendels
@@ -311,6 +346,17 @@ publications:
     venue: Journal of Chemical Theory and Computation
     type: Article
     url: https://doi.org/10.1021/acs.jctc.6c01145
+    doi: 10.1021/acs.jctc.6c01145
+    issn: "1549-9618"
+    volume: 22
+    issue: 21
+    first_page: 11101
+    last_page: 11110
+    code: https://github.com/MendelsResearchGroup/GNNInverseDesign
+    datasets:
+      - name: Full and reduced elastic network datasets
+        url: https://doi.org/10.5281/zenodo.20181262
+    finding: A graph neural network initialized from a single structure can follow compressed elastic networks beyond the range of mechanical responses in its training set.
     overview:
       abstract: Machine learning-based simulators offer the potential to model the dynamics of complex
         systems significantly more efficiently than classical approaches, while retaining
@@ -359,12 +405,23 @@ publications:
     published: 2026-10-27
     preprint: https://arxiv.org/abs/2605.09495
   - id: peptide-surface-2026
+    related_papers: [peptide-kinetics-2026, folding-2018]
     title: Collective Variable-Guided Engineering of the Free-Energy Surface of a Small Peptide
     authors: Muralika Medaparambath, Alexander Zhilkin, Dan Mendels
     year: 2026
     venue: Journal of Chemical Information and Modeling
     type: Article
     url: https://pubs.acs.org/doi/10.1021/acs.jcim.6c00674
+    doi: 10.1021/acs.jcim.6c00674
+    issn: "1549-9596"
+    volume: 66
+    issue: 14
+    first_page: 8465
+    last_page: 8473
+    datasets:
+      - name: Example data and analysis inputs
+        url: https://github.com/MendelsResearchGroup/CV-guided-FES-engineering/tree/main/data
+    finding: The separation of folded and unfolded peptide structures along a learned coordinate tracks changes in stability across mutants.
     code: https://github.com/MendelsResearchGroup/CV-guided-FES-engineering
     overview:
       abstract: Engineering the free-energy surfaces (FES) of proteins and peptides is central to
@@ -403,12 +460,27 @@ publications:
           Absolute HLDA eigenvector weights for each distance descriptor.
     published: 2026-07-10
   - id: peptide-kinetics-2026
+    related_papers: [folding-2018, rare-events-2022]
     title: Guiding Peptide Kinetics via Collective-Variable Tuning of Free-Energy Barriers
     authors: Alexander Zhilkin, Muralika Medaparambath, Dan Mendels
     year: 2026
     venue: Journal of Chemical Theory and Computation
     type: Article
     url: https://pubs.acs.org/doi/10.1021/acs.jctc.6c00418
+    doi: 10.1021/acs.jctc.6c00418
+    issn: "1549-9618"
+    volume: 22
+    issue: 9
+    first_page: 4573
+    last_page: 4580
+    datasets:
+      - name: Processed data and simulation inputs
+        url: https://doi.org/10.5281/zenodo.18864706
+      - name: Raw trajectory index
+        url: https://doi.org/10.5281/zenodo.21933093
+      - name: CLN025 collective variable inputs
+        url: https://doi.org/10.5281/zenodo.18866322
+    finding: Short simulations of chignolin reveal which mutation sites tend to speed up or slow down unfolding.
     code: https://github.com/MendelsResearchGroup/guiding-peptide-kinetics
     overview:
       abstract: While recent advances in AI have transformed protein structure prediction, protein
@@ -448,6 +520,7 @@ publications:
           eigenvector of the WT projection using eq 8, shown as normalized values.
     published: 2026-04-20
   - id: networks-2025
+    related_papers: [networks-2023]
     title: "Evaluating the use of a machine learning simulator for structure–property prediction: A case
       study on disordered elastic networks"
     authors: Salman N. Salman, Sergey A. Shteingolts, Ron Levie, Dan Mendels
@@ -455,6 +528,12 @@ publications:
     venue: The Journal of Chemical Physics
     type: Article
     url: https://pubs.aip.org/aip/jcp/article/163/12/124115/3364390/
+    doi: 10.1063/5.0282871
+    issn: "0021-9606"
+    volume: 163
+    issue: 12
+    article_number: 124115
+    finding: A simulator trained on network motion predicts how Poisson’s ratio changes with strain without training on that property directly.
     overview:
       abstract: Machine learning models often require large datasets and struggle to generalize beyond
         their training distribution. These limitations pose significant challenges in scientific and
@@ -494,80 +573,225 @@ publications:
           denotes a message passing layer; layers are applied sequentially to the processor’s
           input."
     published: 2025-09-24
-    doi: 10.1063/5.0282871
   - id: networks-2023
-    title: Systematic Modification of Functionality in Disordered Elastic Networks Through Free Energy
-      Surface Tailoring
-    authors: D Mendels, F Byléhn, TW Sirk, JJ de Pablo
+    related_papers: [rare-events-2022]
+    title: "Systematic modification of functionality in disordered elastic networks through free energy surface tailoring"
+    authors: Dan Mendels, Fabian Byléhn, Timothy W. Sirk, Juan J. de Pablo
     year: 2023
     venue: Science Advances
     type: Article
     url: https://www.science.org/doi/10.1126/sciadv.adf7541
+    doi: 10.1126/sciadv.adf7541
+    issn: "2375-2548"
+    volume: 9
+    issue: 23
+    article_number: eadf7541
+    published: 2023-06-09
+    overview:
+      abstract_version: Lab summary
+      abstract_source: https://pubmed.ncbi.nlm.nih.gov/37285442/
+      abstract: >-
+        Which bonds determine how a disordered network responds to a force? The authors learned
+        collective variables from simulations of one network and used them to select interactions
+        to modify. Changing those interactions let them tune how a signal travels between distant
+        sites and how much the network fluctuates under uniaxial strain.
   - id: rare-events-2022
-    title: "Collective Variables for Free Energy Surface Tailoring: Understanding and Modifying
-      Functionality in Systems Dominated by Rare Events"
-    authors: D Mendels, JJ de Pablo
+    title: "Collective Variables for Free Energy Surface Tailoring: Understanding and Modifying Functionality in Systems Dominated by Rare Events"
+    authors: Dan Mendels, Juan J. de Pablo
     year: 2022
     venue: The Journal of Physical Chemistry Letters
     type: Article
     url: https://pubs.acs.org/doi/10.1021/acs.jpclett.2c00317
+    doi: 10.1021/acs.jpclett.2c00317
+    issn: "1948-7185"
+    volume: 13
+    issue: 12
+    first_page: 2830
+    last_page: 2837
+    published: 2022-03-24
+    overview:
+      abstract_version: Lab summary
+      abstract_source: https://pubmed.ncbi.nlm.nih.gov/35324208/
+      abstract: >-
+        Rare transitions make it expensive to test how each interaction affects a system. This
+        study used harmonic linear discriminant analysis (HLDA) on short simulations within
+        metastable states to identify interactions worth changing. Across three examples, tuning
+        those interactions changed the relative stability of states or the rates of transitions
+        between them.
   - id: solubility-2022
-    title: "Solubility of organic salts in solvent-antisolvent mixtures: A combined experimental and
-      molecular dynamics simulations approach"
-    authors: Z Bjelobrk, AK Rajagopalan, D Mendels, T Karmakar, M Parrinello, M Mazzotti
+    related_papers: [solubility-2021]
+    title: "Solubility of Organic Salts in Solvent–Antisolvent Mixtures: A Combined Experimental and Molecular Dynamics Simulations Approach"
+    authors: Zoran Bjelobrk, Ashwin Kumar Rajagopalan, Dan Mendels, Tarak Karmakar, Michele Parrinello, Marco Mazzotti
     year: 2022
     venue: Journal of Chemical Theory and Computation
     type: Article
     url: https://pubs.acs.org/doi/10.1021/acs.jctc.2c00304
+    doi: 10.1021/acs.jctc.2c00304
+    issn: "1549-9618"
+    volume: 18
+    issue: 8
+    first_page: 4952
+    last_page: 4959
+    published: 2022-07-14
+    overview:
+      abstract_version: Lab summary
+      abstract_source: https://pubmed.ncbi.nlm.nih.gov/35833664/
+      abstract: >-
+        The authors estimated the solubility of anhydrous sodium acetate by tracking how ions
+        attach to and leave growth sites on a crystal. They identified the concentration at which
+        an ion pair is equally stable in solution and in the crystal. The predictions agreed with
+        measurements in several solvent mixtures under moisture-free conditions.
   - id: solubility-2021
-    title: Solubility prediction of organic molecules with molecular dynamics simulations
-    authors: Z Bjelobrk, D Mendels, T Karmakar, M Parrinello, M Mazzotti
+    title: "Solubility Prediction of Organic Molecules with Molecular Dynamics Simulations"
+    authors: Zoran Bjelobrk, Dan Mendels, Tarak Karmakar, Michele Parrinello, Marco Mazzotti
     year: 2021
     venue: Crystal Growth & Design
     type: Article
     url: https://pubs.acs.org/doi/10.1021/acs.cgd.1c00546
+    doi: 10.1021/acs.cgd.1c00546
+    issn: "1528-7483"
+    volume: 21
+    issue: 9
+    first_page: 5198
+    last_page: 5205
+    published: 2021-07-30
+    overview:
+      abstract_version: Lab summary
+      abstract_source: https://doi.org/10.1021/acs.cgd.1c00546
+      abstract: >-
+        At saturation, a molecule in solution and one at a crystal growth site have the same free
+        energy. The authors used molecular dynamics and well-tempered metadynamics to find this
+        concentration by sampling molecular attachment, detachment and solvent displacement. The
+        simulations reproduced experimental trends for urea and naphthalene across different
+        solvents.
   - id: pathways-2019
-    title: Blind search for complex chemical pathways using harmonic linear discriminant analysis
-    authors: V Rizzi, D Mendels, E Sicilia, M Parrinello
+    related_papers: [metadynamics-2018, fluctuations-2018]
+    title: "Blind Search for Complex Chemical Pathways Using Harmonic Linear Discriminant Analysis"
+    authors: Valerio Rizzi, Dan Mendels, Emilia Sicilia, Michele Parrinello
     year: 2019
     venue: Journal of Chemical Theory and Computation
     type: Article
     url: https://pubs.acs.org/doi/10.1021/acs.jctc.9b00358
+    doi: 10.1021/acs.jctc.9b00358
+    issn: "1549-9618"
+    volume: 15
+    issue: 8
+    first_page: 4507
+    last_page: 4515
+    published: 2019-07-17
+    overview:
+      abstract_version: Lab summary
+      abstract_source: https://pubmed.ncbi.nlm.nih.gov/31314521/
+      abstract: >-
+        Can simulations uncover a reaction mechanism from the starting and ending structures
+        alone? The authors used fluctuations in the reactants and products to construct
+        collective variables with harmonic linear discriminant analysis (HLDA). Metadynamics
+        revealed candidate intermediates and transition states for two reactions. Higher-level
+        calculations then refined their energies.
   - id: folding-2018
-    title: Folding a small protein using harmonic linear discriminant analysis
-    authors: D Mendels, GM Piccini, ZF Brotzakis, YI Yang, M Parrinello
+    related_papers: [fluctuations-2018]
+    title: "Folding a small protein using harmonic linear discriminant analysis"
+    authors: Dan Mendels, Giovannimaria Piccini, Z. Faidon Brotzakis, Yi I. Yang, Michele Parrinello
     year: 2018
     venue: The Journal of Chemical Physics
     type: Article
     url: https://doi.org/10.1063/1.5053566
+    doi: 10.1063/1.5053566
+    issn: "0021-9606"
+    volume: 149
+    issue: 19
+    article_number: 194113
+    published: 2018-11-21
+    overview:
+      abstract_version: Lab summary
+      abstract_source: https://pubmed.ncbi.nlm.nih.gov/30466286/
+      abstract: >-
+        Short simulations of folded and unfolded chignolin in water supplied the data for a
+        single folding coordinate. Harmonic linear discriminant analysis (HLDA) identified
+        structural changes that distinguish the two states. Biasing this coordinate in
+        metadynamics produced repeated folding and unfolding events, and parallel tempering
+        improved convergence.
   - id: metadynamics-2018
-    title: "Metadynamics with discriminants: A tool for understanding chemistry"
-    authors: GM Piccini, D Mendels, M Parrinello
+    title: "Metadynamics with Discriminants: A Tool for Understanding Chemistry"
+    authors: GiovanniMaria Piccini, Dan Mendels, Michele Parrinello
     year: 2018
     venue: Journal of Chemical Theory and Computation
     type: Article
     url: https://pubs.acs.org/doi/10.1021/acs.jctc.8b00634
+    doi: 10.1021/acs.jctc.8b00634
+    issn: "1549-9618"
+    volume: 14
+    issue: 10
+    first_page: 5040
+    last_page: 5044
+    published: 2018-09-17
+    overview:
+      abstract_version: Lab summary
+      abstract_source: https://pubmed.ncbi.nlm.nih.gov/30222350/
+      abstract: >-
+        The authors extended discriminant analysis to reactions with several possible outcomes.
+        They built collective variables from equilibrium fluctuations in the reactants and
+        products, then used metadynamics to explore competing pathways. The examples explain how
+        reaction rates influence stereochemical inversion in nucleophilic substitution and
+        product selection when hydrogen bromide adds to propene.
   - id: fluctuations-2018
-    title: Collective variables from local fluctuations
-    authors: D Mendels, GM Piccini, M Parrinello
+    related_papers: [phases-2018, metadynamics-2018]
+    title: "Collective Variables from Local Fluctuations"
+    authors: Dan Mendels, GiovanniMaria Piccini, Michele Parrinello
     year: 2018
     venue: The Journal of Physical Chemistry Letters
     type: Article
     url: https://pubs.acs.org/doi/10.1021/acs.jpclett.8b00733
+    doi: 10.1021/acs.jpclett.8b00733
+    issn: "1948-7185"
+    volume: 9
+    issue: 11
+    first_page: 2776
+    last_page: 2781
+    published: 2018-05-07
+    overview:
+      abstract_version: Lab summary
+      abstract_source: https://pubmed.ncbi.nlm.nih.gov/29733652/
+      abstract: >-
+        Small fluctuations within two long-lived states can reveal which coordinates distinguish
+        them. This study modified Fisher’s linear discriminant to combine those coordinates into
+        a single variable for metadynamics. Tests on silver iodide crystallization and a
+        Diels–Alder reaction showed that the approach can sample transitions without specifying a
+        path in advance.
   - id: phases-2018
-    title: "Searching for entropically stabilized phases: The case of silver iodide"
-    authors: D Mendels, J McCarty, PM Piaggi, M Parrinello
+    title: "Searching for Entropically Stabilized Phases: The Case of Silver Iodide"
+    authors: Dan Mendels, James McCarty, Pablo M. Piaggi, Michele Parrinello
     year: 2018
     venue: The Journal of Physical Chemistry C
     type: Article
     url: https://pubs.acs.org/doi/10.1021/acs.jpcc.7b11002
+    doi: 10.1021/acs.jpcc.7b11002
+    issn: "1932-7447"
+    volume: 122
+    issue: 3
+    first_page: 1786
+    last_page: 1790
+    published: 2018-01-11
+    overview:
+      abstract_version: Lab summary
+      abstract_source: https://doi.org/10.1021/acs.jpcc.7b11002
+      abstract: >-
+        A search based on energy alone can miss a phase that owes its stability to disorder. The
+        authors used approximate measures of entropy and enthalpy to guide metadynamics
+        simulations of silver iodide at low pressure. The search recovered both the superionic
+        phase, stabilized by entropy, and the β phase, stabilized by enthalpy.
 
 software:
   title: Software & code
   introduction: Explore code, analysis, and data shared by the group. Each repository contains its own
     usage and citation information.
   projects:
+    - name: GNNInverseDesign
+      category: Paper / Code & models
+      description: Graph neural network simulators for disordered elastic networks, with pretrained models and a differentiable compression engine.
+      url: https://github.com/MendelsResearchGroup/GNNInverseDesign
     - name: hlda-cv
+      method_papers: [fluctuations-2018, folding-2018, peptide-surface-2026, peptide-kinetics-2026]
       category: Method / Python
       description: Harmonic linear discriminant analysis utilities for constructing collective variables,
         with a peptide example.

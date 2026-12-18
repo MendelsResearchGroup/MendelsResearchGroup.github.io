@@ -69,7 +69,7 @@ if(filterForm){
   if([...year.options].some(o=>o.value===params.get('year')))year.value=params.get('year');
   function filter(){
     const terms=normalize(query.value).split(' ').filter(Boolean);let visible=0;
-    for(const paper of papers){const match=(year.value==='all'||paper.dataset.year===year.value)&&terms.every(t=>normalize(paper.textContent).includes(t));paper.hidden=!match;if(match)visible++;}
+    for(const paper of papers){const match=(year.value==='all'||paper.dataset.year===year.value)&&terms.every(t=>normalize(paper.textContent+' '+(paper.dataset.terms||'')).includes(t));paper.hidden=!match;if(match)visible++;}
     document.querySelector('#paper-count').textContent=`${visible} publication${visible===1?'':'s'}`;
     document.querySelector('#paper-empty').hidden=visible>0;
     const url=new URL(location.href);url.searchParams.delete('q');url.searchParams.delete('year');if(query.value)url.searchParams.set('q',query.value);if(year.value!=='all')url.searchParams.set('year',year.value);history.replaceState(null,'',url);updateDesignLinks();

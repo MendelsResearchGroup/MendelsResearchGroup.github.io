@@ -1,3 +1,4 @@
+import {authorsFor,searchTerms} from './discovery.mjs';
 import {currentPeople,alumniSection} from './people.mjs';
 // A separate document structure for the fourth preview, sharing the lab's YAML.
 const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -12,17 +13,17 @@ const rewrite=body=>body.replace(/href="(\/[^"<>]*)"/g,(whole,href)=>{
 
 export function fieldnotesDocument({data:d,publications:pubs,path,title,head,body}) {
   const members=currentPeople(d.people);
-  const paperURL=p=>p.overview?route('/publications/'+p.id+'/'):p.url;
+  const paperURL=p=>route('/publications/'+p.id+'/');
   const contacts=p=>`<div class="fn-contact-links">${p.email?a('mailto:'+p.email,'Email'):''}${p.website?a(p.website,p.website_label||'Personal website'):''}${p.orcid?a(p.orcid,'ORCID'):''}</div>`;
   const personAreas=p=>d.research.areas.filter(area=>area.person_ids.includes(p.id));
   const peopleLinks=area=>area.person_ids.map(id=>d.people.find(p=>p.id===id)).map(p=>a(route('/people/'+p.id+'/'),p.name)).join('');
-  const study=p=>`<article class="paper fn-study" id="${e(p.id)}" data-year="${p.year}"><div class="fn-study-date"><span>${p.year}</span><span>${e(p.type)}</span></div><div><p class="fn-caption">${e(p.venue)}</p><h2>${a(paperURL(p),p.title,'fn-study-title')}</h2><p class="fn-study-authors">${e(p.authors)}</p><div class="fn-study-links">${p.overview?a(paperURL(p),'Abstract & figure'):''}${a(p.url,p.type==='Preprint'?'Read preprint':'Read article')}${p.code?a(p.code,'Code & data'):''}</div></div></article>`;
+  const study=p=>`<article class="paper fn-study" id="${e(p.id)}" data-year="${p.year}" data-terms="${e(searchTerms(d,p))}"><div class="fn-study-date"><span>${p.year}</span><span>${e(p.type)}</span></div><div><p class="fn-caption">${e(p.venue)}</p><h2>${a(paperURL(p),p.title,'fn-study-title')}</h2><p class="fn-study-authors">${e(p.authors)}</p><div class="fn-study-links">${a(paperURL(p),p.overview?.figure?'Abstract & figure':'Overview')}${a(p.url,p.type==='Preprint'?'Read preprint':'Read article')}${p.code?a(p.code,'Code & data'):''}</div></div></article>`;
   const smallStudy=p=>`<article class="fn-small-study"><p class="fn-caption">${p.year} / ${e(p.venue)}</p><h3>${a(paperURL(p),p.title)}</h3><p class="fn-study-authors">${e(p.authors)}</p></article>`;
   const questionCard=area=>`<article class="fn-question-card"><div class="fn-card-top"><span class="fn-number">${e(area.number)}</span><p class="fn-caption">${e(area.title)}</p></div><h3>${e(area.question)}</h3><p>${e(area.summary)}</p><div class="fn-card-links">${a(route('/research/#'+area.id),'Explore this question')}${area.publication_ids.length?a(paperURL(pubs.find(p=>p.id===area.publication_ids[0])),'Start with a paper'):''}</div></article>`;
   const intro=(label,heading,copy='')=>`<header class="fn-page-heading"><p class="fn-kicker">${e(label)}</p><h1>${e(heading)}</h1>${copy?`<p>${e(copy)}</p>`:''}</header>`;
   let content;
   if(path==='/'){
-    const featured=pubs.find(p=>p.id===d.home.fieldnotes_featured_paper)||pubs.find(p=>p.overview);
+    const featured=pubs.find(p=>p.id===d.home.fieldnotes_featured_paper)||pubs.find(p=>p.overview?.figure);
     content=`<section class="fn-opening"><div class="fn-opening-copy"><p class="fn-kicker">${e(d.lab.full_name)}</p><h1>${e(d.home.fieldnotes_title||d.home.title+' '+d.home.title_secondary)}</h1><p>${e(d.home.fieldnotes_introduction||d.home.introduction)}</p><div class="fn-opening-links">${a('#questions','Find a research question','button')}${a(route('/people/'),'Meet the people')}</div></div>
       <aside class="fn-featured" aria-labelledby="fn-featured-heading"><div class="fn-featured-meta"><span>Recent study</span><span>${featured.year} / ${e(featured.type)}</span></div>${featured.overview?`<a href="${paperURL(featured)}" tabindex="-1" aria-hidden="true"><img src="${e(featured.overview.figure.image)}" width="${featured.overview.figure.width}" height="${featured.overview.figure.height}" alt=""></a>`:''}${featured.overview?`<p class="fn-figure-credit">${e(featured.overview.figure.credit)} <a href="${e(featured.overview.figure.source)}">Source</a> · <a href="${e(featured.overview.figure.license_url)}">${e(featured.overview.figure.license)}</a></p>`:''}<p class="fn-caption">${e(featured.venue)}</p><h2 id="fn-featured-heading">${a(paperURL(featured),featured.title)}</h2><p class="fn-study-authors">${e(featured.authors)}</p>${a(paperURL(featured),'Read the abstract & figure')}</aside></section>
       <section class="fn-section" id="questions"><div class="fn-section-heading"><div><p class="fn-kicker">Research questions</p><h2>Where would you start?</h2></div>${a(route('/research/'),'All research')}</div><div class="fn-question-grid">${d.research.areas.map(questionCard).join('')}</div></section>
@@ -35,8 +36,7 @@ export function fieldnotesDocument({data:d,publications:pubs,path,title,head,bod
     const person=d.people.find(p=>path===`/people/${p.id}/`),areas=personAreas(person);
     const profileClass=person.status==='alumni'?'fn-profile-intro fn-profile-alumni':'fn-profile-intro';
     const portrait=person.status==='alumni'?'':`<img src="${e(person.image)}" width="240" height="300" alt="${e(person.name)}">`;
-    const aliases=person.id==='sergey-shteingoltz'?['shteingolts','shteingoltz']:[person.name.split(' ').at(-1).toLowerCase()];
-    const papers=pubs.filter(p=>aliases.some(alias=>p.authors.toLowerCase().includes(alias)));
+    const papers=pubs.filter(p=>authorsFor(d,p).some(a=>a.person===person));
     content=`<div class="${profileClass}">${portrait}<div><p class="fn-kicker">${e(person.role)}</p><h1>${e(person.name)}</h1>${contacts(person)}<p>${e(person.bio)}</p></div></div>${areas.length?`<section class="fn-section"><div class="fn-section-heading"><h2>Research questions</h2></div><div class="fn-question-grid">${areas.map(questionCard).join('')}</div></section>`:''}${papers.length?`<section class="fn-section"><div class="fn-section-heading"><h2>Selected publications</h2>${a(route('/publications/'),'All publications')}</div>${papers.map(study).join('')}</section>`:''}`;
   }else if(path==='/publications/'){
     const years=[...new Set(pubs.map(p=>p.year))];

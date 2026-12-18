@@ -8,11 +8,11 @@ const themeButton=`<button class="theme-toggle" type="button" aria-label="Dark m
 export function classicDocument({data:d,publications:pubs,path,title,head,body,design}){
   const prefix='/classic/'+design,route=p=>prefix+p;
   const a=(href,label,cls='')=>`<a${cls?` class="${cls}"`:''} href="${e(href)}">${e(label)}</a>`;
-  const paperURL=p=>p.overview?route('/publications/'+p.id+'/'):p.url;
+  const paperURL=p=>route('/publications/'+p.id+'/');
   const currentLabel=path==='/'?'Home':title;
   const pi=d.people.find(p=>p.role==='Principal Investigator')||d.people[0];
   const members=currentPeople(d.people);
-  const featured=pubs.find(p=>p.id===d.home.fieldnotes_featured_paper)||pubs.find(p=>p.overview);
+  const featured=pubs.find(p=>p.id===d.home.fieldnotes_featured_paper)||pubs.find(p=>p.overview?.figure);
   const rewrite=html=>html.replace(/href="(\/[^"<>]*)"/g,(whole,href)=>{
     const url=new URL(href.replace(/&amp;/g,'&'),'https://example.org');
     if(url.pathname.endsWith('/')||url.pathname.endsWith('.html'))return `href="${e(route(url.pathname)+url.search+url.hash)}"`;
@@ -20,7 +20,7 @@ export function classicDocument({data:d,publications:pubs,path,title,head,body,d
   });
   const heading=(label,link='')=>`<div class="cl-section-heading"><h2>${e(label)}</h2>${link}</div>`;
   const contactLinks=p=>`<div class="cl-person-links">${p.email?a('mailto:'+p.email,'Email'):''}${p.website?a(p.website,p.website_label||'Personal website'):''}${p.orcid?a(p.orcid,'ORCID'):''}</div>`;
-  const citation=(p,compact=false)=>`<article class="cl-citation${compact?' cl-citation-small':''}" id="${e(p.id)}"><p class="cl-citation-meta">${p.year} · ${e(p.venue)}${p.type==='Preprint'?' · Preprint':''}</p><h3>${a(paperURL(p),p.title)}</h3><p class="cl-authors">${e(p.authors)}</p><div class="cl-citation-links">${p.overview?a(paperURL(p),'Abstract & figure'):''}${a(p.url,p.type==='Preprint'?'Preprint':'Article')}${p.code?a(p.code,'Code & data'):''}</div></article>`;
+  const citation=(p,compact=false)=>`<article class="cl-citation${compact?' cl-citation-small':''}" id="${e(p.id)}"><p class="cl-citation-meta">${p.year} · ${e(p.venue)}${p.type==='Preprint'?' · Preprint':''}</p><h3>${a(paperURL(p),p.title)}</h3><p class="cl-authors">${e(p.authors)}</p><div class="cl-citation-links">${a(paperURL(p),p.overview?.figure?'Abstract & figure':'Overview')}${a(p.url,p.type==='Preprint'?'Preprint':'Article')}${p.code?a(p.code,'Code & data'):''}</div></article>`;
   const figure=(p,cls='')=>{const f=p.overview.figure;return `<figure class="cl-research-figure ${cls}"><a href="${paperURL(p)}" aria-label="View ${e(f.number)} and abstract for ${e(p.title)}"><img src="${e(f.image)}" width="${f.width}" height="${f.height}" alt="${e(f.alt)}"></a><figcaption>${e(f.number)} · ${a(paperURL(p),p.title)}<span class="cl-figure-credit">${e(f.credit)} ${a(f.source,'Source')} · ${a(f.license_url,f.license)}</span></figcaption></figure>`;};
   const piPanel=()=>`<section class="cl-panel cl-pi-panel"><h2>Principal Investigator</h2><div class="cl-pi-mini"><img src="${e(pi.image)}" width="96" height="120" alt="${e(pi.name)}"><div><h3>${a(route('/people/'+pi.id+'/'),pi.name)}</h3><p>${e(d.lab.department)}</p>${contactLinks(pi)}</div></div></section>`;
   const opportunity=()=>`<section class="cl-panel cl-opportunities"><h2>Joining the group</h2><p>${e(d.positions.introduction)}</p>${a(route('/join/'),'Research opportunities »')}</section>`;
